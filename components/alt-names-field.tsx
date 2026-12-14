@@ -41,6 +41,10 @@ export default function AltNamesField(props: {
                     }
                 }}
             />
+            {/* caution to press enter after typing a name */}
+            <p className="text-xs text-muted-foreground">
+                Press Enter to add an alternative name.
+            </p>
 
             {props.altNames.length > 0 && (
                 <div className="flex flex-wrap gap-2">
