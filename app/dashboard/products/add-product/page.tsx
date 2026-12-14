@@ -9,6 +9,8 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import api from "@/lib/api";
+import { uploadMultipleMedia } from "@/lib/uploadMultipleMedia";
+import { MediaInput } from "@/types/media-type";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -27,7 +29,7 @@ export default function AddProductPage() {
     const [compareAtPrice, setCompareAtPrice] = useState("0");
     const [brand, setBrand] = useState("");
     const [model, setModel] = useState("");    
-    const [media, setMedia] = useState([]);
+    const [media, setMedia] = useState<MediaInput[]>([]);
 
     async function addProduct() {
 
@@ -40,6 +42,8 @@ export default function AddProductPage() {
             const priceInNumber = parseFloat(price)
             const compareAtPriceInNumber = parseFloat(compareAtPrice)
 
+            const mediaIds = await uploadMultipleMedia(media)
+
             const productData = {
                 sku : sku,
                 name : name,
@@ -51,7 +55,7 @@ export default function AddProductPage() {
                 compareAtPrice : compareAtPriceInNumber,
                 brand : brand,
                 model : model,
-                media : media
+                mediaIds : mediaIds
             }
 
             await api.post("/api/products", productData)
@@ -274,7 +278,7 @@ export default function AddProductPage() {
 
                         <div className="flex flex-col gap-2">
                             <Label htmlFor="brand">Upload Images And Videos</Label>
-                            <MultipleMediaInput />                            
+                            <MultipleMediaInput files={media} setFiles={setMedia} />                            
                         </div>
 
                         

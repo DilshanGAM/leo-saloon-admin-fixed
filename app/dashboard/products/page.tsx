@@ -26,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { Pen } from "lucide-react";
 import DeleteProduct from "@/components/delete-product";
+import { getMediaLink } from "@/lib/uploadMultipleMedia";
 
 ("https://developer.mozilla.org/shared-assets/videos/flower.mp4");
 
@@ -168,7 +169,7 @@ function ProductsPage() {
 								>
 									<TableCell className="py-3">
 										<img
-											src={item.media[0].url}
+											src={getMediaLink(item.media[0].id)}
 											alt={item.name}
 											className="aspect-square w-12 rounded-md border object-cover"
 										/>
