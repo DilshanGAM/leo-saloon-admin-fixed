@@ -1,6 +1,7 @@
 
 "use client";
 
+import AltNamesField from "@/components/alt-names-field";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,7 +18,7 @@ export default function AddProductPage() {
     const [isLoading, setIsLoading] = useState(false);
     const [sku, setSKU] = useState("");
     const [name, setName] = useState("");
-    const [altNames, setAltNames] = useState([]);
+    const [altNames, setAltNames] = useState<string[]>([]);
     const [description, setDescription] = useState("");
     const [stock, setStock] = useState("0");
     const [status, setStatus] = useState("ACTIVE");
@@ -177,6 +178,18 @@ export default function AddProductPage() {
                                 onChange={(e) => setDescription(e.target.value)}
                                 className="min-h-[120px] resize-y"
                             />
+                        </div>
+                        <div className="flex flex-col gap-2 sm:col-span-2 ">
+                            <Label htmlFor="altNames">Alternative Names</Label>
+                            <AltNamesField 
+                                className="h-10 resize-y"
+                                altNames={altNames}
+                                setAltNames={setAltNames}
+                            />
+                        </div>
+
+                        <div>
+
                         </div>
 
                     </div>
