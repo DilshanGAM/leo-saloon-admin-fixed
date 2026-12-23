@@ -52,7 +52,7 @@ export default function AddProductPage() {
                 stock : stockInNumber,
                 status : status,
                 price : priceInNumber,
-                compareAtPrice : compareAtPriceInNumber,
+                compareAt : compareAtPriceInNumber,
                 brand : brand,
                 model : model,
                 mediaIds : mediaIds

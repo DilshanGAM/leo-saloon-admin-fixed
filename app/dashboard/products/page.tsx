@@ -169,7 +169,7 @@ function ProductsPage() {
 								>
 									<TableCell className="py-3">
 										<img
-											src={getMediaLink(item.media[0].id)}
+											src={getMediaLink(item.media[0]?.media?.id || null)}
 											alt={item.name}
 											className="aspect-square w-12 rounded-md border object-cover"
 										/>
