@@ -43,7 +43,7 @@ export default function AddServicePage() {
 		useState(false);
 
 	const [media, setMedia] = useState<MediaInput[]>([]);
-	const [variants, setVariants] = useState<Variant[]>(sampleVariants);
+	const [variants, setVariants] = useState<Variant[]>([]);
 
 	// function toggleCategory(category: ServiceCategory) {
 
@@ -108,7 +108,24 @@ export default function AddServicePage() {
 				categories,
 				priorConsultationRequired,
 				mediaIds,
+				variants : []as any[],
 			};
+
+			//add variants to serviceData if variants exist
+			for (const variant of variants) {
+
+				const variantMediaIds = await uploadMultipleMedia(variant.media);
+
+				const variantData = {
+					name: variant.name,
+					price: variant.price,
+					priorConsultationRequired: variant.priorConsultationRequired,
+					mediaIds: variantMediaIds,
+				}
+				
+				serviceData.variants.push(variantData);
+
+			}
 
 			await api.post("/api/services", serviceData);
 
@@ -341,6 +358,11 @@ export default function AddServicePage() {
 				</section>
 
 				<VariantsSpace variants={variants} setVariants={setVariants} />
+				{/* <Textarea
+					id="variants"
+					placeholder="Enter variants in JSON format"
+					value={JSON.stringify(variants, null, 2)}
+				/> */}
 			</div>
 		</div>
 	);
